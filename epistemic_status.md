@@ -64,6 +64,24 @@ not final**, test of H1/H2/H3.
 Hypotheses above (H1/H2/H3, all thresholds) committed in this file, together
 with the full (untested-on-real-data) analysis pipeline, in the same commit.
 
-**Commit hash:** `PENDING` — filled in immediately after the pre-registration
-commit lands (see `CHANGELOG.md` for the exact hash once recorded).
+**Commit hash:** `0be381b283f9e38f185db89b7034be9996b4e0ed`
 **Date:** 2026-07-17
+
+## Initial run result (same day, first run against the pre-registered pipeline)
+
+Recorded here, after the anchor commit above, without changing any
+threshold or hypothesis:
+
+- **H1 — NOT SUPPORTED.** Γ_ai's trajectory (on the current, partly-estimated
+  data) keeps rising past 2012 and peaks around 2019–2020, not in [2008, 2012].
+- **H2 — NOT SUPPORTED.** Recovery time τ(t) actually *decreases* in
+  2005–2011 in this data (consistent with H1: Γ hasn't peaked yet by 2012,
+  so τ = 1/(r·tanh²(σΓ)) keeps falling as Γ keeps rising).
+- **H3 — SUPPORTED.** Rolling 3-year variance of H(t) does increase
+  monotonically in 2008–2011.
+
+This is reported as-is, per this package's pre-registration discipline —
+**not** a final result. 2 of the 5 input series (`gpu_flops_per_dollar`,
+`ml_citation_density`) are estimated placeholders, not real sourced data
+(see `data/README.md`). Re-run after replacing them before drawing any
+real conclusion about H1/H2.

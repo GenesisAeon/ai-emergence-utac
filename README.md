@@ -1,100 +1,109 @@
-# diamond-setup
+# ai-emergence-utac
 
-**Universal Python project scaffold** — generate professional, CI-ready skeletons in seconds.
+**GenesisAeon Package 51** — UTAC model of AI emergence as a phase transition.
 
-[![CI](https://github.com/GenesisAeon/diamond-setup/actions/workflows/ci.yml/badge.svg)](https://github.com/GenesisAeon/diamond-setup/actions/workflows/ci.yml)
+> ⚠️ **Alpha / Hypothesis, not yet fully tested.** 2 of the 5 underlying data
+> series ship with placeholder/estimated values (no internet access was
+> available while building this package). See
+> [`epistemic_status.md`](epistemic_status.md) and
+> [`data/README.md`](data/README.md) before treating any result below as a
+> real finding rather than a preliminary one.
+
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-No cookiecutter, no Jinja2, no magic. Just a clean CLI that produces a fully working project — `uv sync`, `pytest`, ruff, pre-commit and CI all wired up from second one.
-
 ---
 
-## Installation
+## The claim
+
+The global AI breakthrough (~2012, AlexNet on ImageNet) was a **phase
+transition** in a system described by three coupled time series:
+
+1. **Connectivity density** — internet users, bandwidth, devices
+2. **Compute density** — TOP500 FLOPS, GPU price-performance
+3. **Idea-space density** — arXiv ML papers, citation-network density
+
+UTAC predicts a detectable criticality signal (rising Γ, slowing recovery
+rate, increasing variance) in the years *before* 2012 — not after. That is
+a falsifiable, pre-registered prediction (see `epistemic_status.md`), not a
+narrative told after the fact.
+
+## Install
 
 ```bash
-pip install diamond-setup
-# or
-uv tool install diamond-setup
+pip install -e ".[dev]"
 ```
 
 ## Usage
 
-```bash
-# New project with the minimal template (default)
-diamond scaffold my-lib
+```python
+from ai_emergence_utac import AIEmergenceUTAC
 
-# GenesisAeon preset (adds domains.yaml + entropy-table bridge)
-diamond scaffold my-physics-tool --template genesis --author "Ada Lovelace"
-
-# Preview what would be generated (no files written)
-diamond scaffold my-lib --dry-run
-
-# See all templates
-diamond list-templates
-
-# Validate any project directory
-diamond validate path/to/my-project
-diamond validate          # validates the current directory
+ae = AIEmergenceUTAC()
+result = ae.run_cycle()
+print(ae.falsification_report())
 ```
-
-## What you get
-
-Running `diamond scaffold my-lib` produces:
-
-```
-my-lib/
-├── src/
-│   └── my_lib/
-│       └── __init__.py       # __version__ = "0.1.0"
-├── tests/
-│   ├── __init__.py
-│   └── test_main.py
-├── .github/
-│   └── workflows/
-│       └── ci.yml            # matrix: 3.11 + 3.12
-├── pyproject.toml            # hatchling, ruff, pytest configured
-├── README.md
-├── AGENT.md                  # GenesisAeon release & metadata rules
-├── .gitignore
-└── .pre-commit-config.yaml   # ruff + standard hooks
-```
-
-Then just:
 
 ```bash
-cd my-lib
-uv sync --dev
-pre-commit install
-uv run pytest
+ai-emergence run --years 1991 2023
+ai-emergence falsification-report
+ai-emergence phase-events
+ai-emergence plot-gamma --output gamma_trajectory.png  # requires the `plot` extra
 ```
 
-## Templates
+## Pre-registered hypotheses
 
-| Template | Description |
-|----------|-------------|
-| `minimal` | Clean Python package for everyone |
-| `genesis` | Adds `domains.yaml` + entropy-table bridge (GenesisAeon preset) |
+See [`epistemic_status.md`](epistemic_status.md) for the full statement.
+Summary:
 
-## Extending
+| # | Prediction | Falsified if |
+|---|---|---|
+| H1 (primary) | Γ_ai peaks in [2008, 2012] | Γ_ai peaks 2013 or later |
+| H2 (secondary) | Recovery time τ(t) rises 2005–2011 | No significant positive trend |
+| H3 (tertiary) | Rolling variance of H(t) rises 2008–2011 | Flat or decreasing |
 
-Adding a new template is one Python file. See [docs/templates.md](docs/templates.md).
+Both outcomes — supported or falsified — are valid scientific results.
+This package does not adjust thresholds to make a hypothesis pass.
 
-## Role in the GenesisAeon Ecosystem
+## Architecture
 
-`diamond-setup` is **P-INFRA-1** in the GenesisAeon ecosystem registry —
-the ecosystem infrastructure / template scaffold package. It generates the
-standardized project skeletons (CI, packaging, pre-commit) used to bootstrap
-new GenesisAeon packages, including the `genesis` preset that wires in the
-`entropy-table` bridge.
+```
+ai_emergence_utac/
+├── data_loader.py          # loads + normalises the 5 series
+├── composite_index.py      # H(t) = weighted composite index
+├── crep_ai.py               # CREP tensor C,R,E,P,Γ for this domain
+├── criticality_signals.py  # Γ trajectory, recovery time τ, rolling variance
+├── falsification.py        # the 3 pre-registered tests (H1/H2/H3)
+├── system.py                # AIEmergenceUTAC — Diamond Interface
+├── benchmarks/               # standalone runnable benchmark scripts
+└── cli.py
+```
+
+## Connection to GenesisAeon
+
+- Uses [`resilience-core`](https://github.com/GenesisAeon/resilience-core)
+  (P40) for Ρ_ai / recovery-time computation via
+  `ResilienceCore(domain="ai_emergence")`.
+- Γ_ai is hypothesised in [0.20, 0.35] (the "triple-universality" range
+  observed elsewhere in the CREP Atlas) — not a calibrated result, see
+  `crep_ai.py`'s `DEFAULT_GAMMA_TARGET`.
+- Implements the standard 5-method Diamond Interface plus the optional
+  6th method `get_resilience_state()` (see
+  `contracts/diamond.interface.yaml`).
+
+## Data honesty
+
+3 of 5 series (internet users, TOP500 RMAX, arXiv ML papers) use real
+historical anchor values with cited sources, interpolated between anchors.
+2 series (GPU FLOPS/$, ML citation density) are **illustrative estimated
+placeholders**, not real sourced data — see `data/README.md` for exactly
+which numbers are real and which need replacing before this package's
+output should be treated as a genuine test of H1/H2/H3.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.PLACEHOLDER.svg)](https://doi.org/10.5281/zenodo.PLACEHOLDER)
-
-DOI will be assigned automatically on first GitHub Release once
-Zenodo–GitHub integration is enabled for this repo.
-
----
-
-Built with [uv](https://docs.astral.sh/uv/) · [Typer](https://typer.tiangolo.com/) · [Rich](https://rich.readthedocs.io/)
+See [`CITATION.cff`](CITATION.cff) / [`.zenodo.json`](.zenodo.json).

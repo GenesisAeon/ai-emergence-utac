@@ -1,8 +1,8 @@
-site_name: Diamond Setup
-site_description: Universal Python project scaffold — generate professional project skeletons in seconds
+site_name: ai-emergence-utac
+site_description: UTAC model of AI emergence as a phase transition (GenesisAeon P51)
 site_author: GenesisAeon
-repo_url: https://github.com/GenesisAeon/diamond-setup
-repo_name: GenesisAeon/diamond-setup
+repo_url: https://github.com/GenesisAeon/ai-emergence-utac
+repo_name: GenesisAeon/ai-emergence-utac
 
 theme:
   name: material
@@ -40,4 +40,3 @@ markdown_extensions:
 nav:
   - Home: index.md
   - CLI Reference: cli.md
-  - Templates: templates.md

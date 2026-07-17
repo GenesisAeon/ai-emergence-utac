@@ -1,88 +1,66 @@
 # CLI Reference
 
-## `diamond scaffold`
+## `ai-emergence run`
 
-Create a new project from a template.
+Run the full pipeline and print a JSON summary (years, H(t), Γ(t), phase
+events, falsification results).
 
 ```
-Usage: diamond scaffold [OPTIONS] PROJECT_NAME
-
-Arguments:
-  PROJECT_NAME  Name of the new project (kebab-case recommended)
+Usage: ai-emergence run [OPTIONS]
 
 Options:
-  -t, --template TEXT       Template to use [default: minimal]
-  -o, --output-dir PATH     Parent directory for the new project
-  --author TEXT             Author name
-  --description TEXT        Short project description
-  --python-version TEXT     Minimum Python version (e.g. 3.11)
-  --dry-run                 Preview files without writing them
+  -s, --years INTEGER   Start year [default: 1991]
+  --end-year INTEGER     End year [default: 2023]
 ```
 
-**Examples**
-
 ```bash
-# Minimal project in the current directory
-diamond scaffold my-lib
-
-# Genesis preset with custom author
-diamond scaffold my-physics-tool --template genesis --author "Ada Lovelace"
-
-# Preview what would be created
-diamond scaffold my-lib --dry-run
-
-# Output to a specific directory
-diamond scaffold my-lib --output-dir ~/projects
+ai-emergence run --years 1991 --end-year 2023
 ```
 
 ---
 
-## `diamond list-templates`
+## `ai-emergence falsification-report`
 
-List all available templates with their descriptions.
+Run the pipeline and print the human-readable H1/H2/H3 report.
 
 ```bash
-diamond list-templates
+ai-emergence falsification-report
 ```
 
 ---
 
-## `diamond validate`
+## `ai-emergence phase-events`
 
-Validate a project directory against diamond-setup best practices.
-
-```
-Usage: diamond validate [PATH]
-
-Arguments:
-  PATH  Project directory to validate [default: current directory]
-```
-
-Checks performed:
-
-| Check | Level |
-|-------|-------|
-| `pyproject.toml` present | **Error** |
-| `src/` layout present | Warning |
-| `tests/` directory present | Warning |
-| `.github/workflows/` present | Warning |
-| `README.md` present | Warning |
-| `.gitignore` present | Warning |
+Run the pipeline and print detected H(t)-crosses-H* phase events as JSON.
 
 ```bash
-# Validate the current directory
-diamond validate
-
-# Validate a specific project
-diamond validate path/to/my-project
+ai-emergence phase-events
 ```
 
 ---
 
-## `diamond version`
+## `ai-emergence plot-gamma`
+
+Run the pipeline and plot the Γ(t) trajectory to a PNG file. Requires the
+`plot` extra (`pip install -e ".[plot]"`).
+
+```
+Usage: ai-emergence plot-gamma [OPTIONS]
+
+Options:
+  --output TEXT   Output file path [default: gamma_trajectory.png]
+```
+
+```bash
+ai-emergence plot-gamma --output gamma_trajectory.png
+```
+
+---
+
+## `ai-emergence version`
 
 Print the installed version.
 
 ```bash
-diamond version
+ai-emergence version
 ```

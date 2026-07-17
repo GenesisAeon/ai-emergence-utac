@@ -1,30 +1,47 @@
 [project]
-name = "diamond-setup"
-version = "2.2.0"
-description = "Universal Python project scaffold — generate professional project skeletons in seconds"
+name = "ai-emergence-utac"
+version = "0.1.0"
+description = "UTAC model of AI emergence as a phase transition in connectivity, compute, and idea-space density (GenesisAeon P51)"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "GenesisAeon" }]
+authors = [{ name = "Johann Römer", email = "joberoemer@gmail.com" }]
 requires-python = ">=3.11"
-keywords = ["scaffold", "template", "cli", "project-generator", "skeleton"]
+keywords = [
+    "GenesisAeon", "P51", "UTAC", "CREP", "AI-emergence",
+    "phase-transition", "criticality", "AlexNet", "open-science",
+]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Environment :: Console",
-    "Intended Audience :: Developers",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "Topic :: Software Development :: Code Generators",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Physics",
 ]
 dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "pandas>=2.0",
+    "pydantic>=2.7",
     "typer>=0.12.0",
     "rich>=13.7.0",
-    "pyyaml>=6.0",
-    "pydantic>=2.7",
+    "diamond-setup>=2.2.0",
+    "resilience-core>=1.0.0",
 ]
 
 [project.optional-dependencies]
+plot = [
+    "matplotlib>=3.8.0",
+]
+data = [
+    "requests>=2.31",
+]
+notebooks = [
+    "jupyter>=1.0",
+    "seaborn>=0.12",
+]
 docs = [
     "mkdocs>=1.6.0",
     "mkdocs-material>=9.5.0",
@@ -38,21 +55,20 @@ dev = [
 ]
 
 [project.scripts]
-diamond = "diamond_setup.cli:app"
+ai-emergence = "ai_emergence_utac.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/GenesisAeon/diamond-setup"
-Repository = "https://github.com/GenesisAeon/diamond-setup"
-Documentation = "https://genesisaeon.github.io/diamond-setup"
-Issues = "https://github.com/GenesisAeon/diamond-setup/issues"
-Zenodo = "https://doi.org/10.5281/zenodo.XXXXXXX"
+Homepage = "https://github.com/GenesisAeon/ai-emergence-utac"
+Repository = "https://github.com/GenesisAeon/ai-emergence-utac"
+Issues = "https://github.com/GenesisAeon/ai-emergence-utac/issues"
+Zenodo = "https://doi.org/10.5281/zenodo.19645351"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/diamond_setup"]
+packages = ["src/ai_emergence_utac"]
 
 [tool.ruff]
 line-length = 100
@@ -60,14 +76,14 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "B", "I", "W", "UP", "C4", "SIM"]
-ignore = ["B008"]  # typer uses function calls in defaults
+ignore = ["B008"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]  # allow assert in tests
+"tests/**" = ["S101"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--cov=diamond_setup --cov-report=term-missing -v"
+addopts = "--cov=ai_emergence_utac --cov-report=term-missing -v"
 
 [tool.coverage.run]
 source = ["src"]
@@ -79,4 +95,3 @@ strict = true
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
-

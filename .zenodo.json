@@ -1,10 +1,10 @@
 {
-  "title": "diamond-setup — P-INFRA-1: Universal Python project scaffold — generate professional project skeletons in seconds",
-  "description": "<p>Universal Python project scaffold — generate professional project skeletons in seconds.</p><p>Part of the <strong>GenesisAeon</strong> ecosystem (P-INFRA-1, domain: ecosystem infrastructure / template scaffold).</p><p>See <a href=\"https://github.com/GenesisAeon/diamond-setup\">github.com/GenesisAeon/diamond-setup</a> for source, documentation, and reproducibility notebooks.</p>",
+  "title": "ai-emergence-utac — P51: UTAC model of AI emergence as a phase transition",
+  "description": "<p><strong>Alpha / hypothesis, not yet fully tested.</strong> Models the emergence of modern artificial intelligence (benchmark: AlexNet, 2012) as a UTAC phase transition in three coupled time series: global connectivity density (ITU internet users), compute density (TOP500 FLOPS / GPU price-performance), and idea-space density (arXiv ML papers &times; citation-network density).</p><p>Pre-registered, falsifiable criteria (see <code>epistemic_status.md</code>): Γ_ai peaks at or before 2012 (H1); recovery time τ shows critical slowing down in 2008&ndash;2011 (H2); rolling variance of the composite index increases before 2012 (H3). Both supported and falsified outcomes are valid scientific results &mdash; this package does not adjust thresholds to force a hypothesis to pass.</p><p><strong>Data honesty note:</strong> 3 of 5 underlying series use real historical anchor values with cited sources; 2 series (GPU FLOPS/$, ML citation density) ship as clearly-labelled estimated placeholders pending real sourcing &mdash; see <code>data/README.md</code>. Any current falsification-test result is preliminary until those two are replaced with sourced data.</p><p>Part of the <strong>GenesisAeon</strong> ecosystem (P51). Uses <code>resilience-core</code> (P40) for Ρ_ai computation. See <a href=\"https://github.com/GenesisAeon/ai-emergence-utac\">github.com/GenesisAeon/ai-emergence-utac</a> for source and documentation.</p>",
   "creators": [
     {
       "name": "Römer, Johann",
-      "affiliation": "Independent Researcher / MOR Research Collective"
+      "affiliation": "MOR Research Collective / Independent Researcher"
     }
   ],
   "license": "MIT",
@@ -12,10 +12,13 @@
   "access_right": "open",
   "keywords": [
     "GenesisAeon",
-    "P-INFRA-1",
-    "ecosystem infrastructure",
+    "P51",
     "UTAC",
     "CREP",
+    "AI-emergence",
+    "phase-transition",
+    "criticality",
+    "AlexNet",
     "open science"
   ],
   "related_identifiers": [
@@ -26,7 +29,7 @@
       "scheme": "doi"
     }
   ],
-  "version": "2.2.0",
+  "version": "0.1.0",
   "communities": [
     {
       "identifier": "genesisaeon"

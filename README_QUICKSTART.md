@@ -3,14 +3,14 @@
 ## Installation
 
 ```bash
-pip install <package-name>
+pip install ai-emergence-utac
 ```
 
 ## Development Setup
 
 ```bash
-git clone https://github.com/GenesisAeon/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/GenesisAeon/ai-emergence-utac.git
+cd ai-emergence-utac
 pip install -e ".[dev]"
 ```
 

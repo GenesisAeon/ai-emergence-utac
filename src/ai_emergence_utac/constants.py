@@ -17,7 +17,7 @@ K: float = 1.0
 DATA_FILES: dict[str, str] = {
     "internet_users": "itu_internet_users_1990_2023.csv",
     "top500": "top500_rmax_1993_2023.csv",
-    "gpu_price_performance": "gpu_flops_per_dollar_1956_2023.csv",
+    "gpu_price_performance": "gpu_flops_per_dollar_1990_2023.csv",
     "arxiv_ml": "arxiv_ml_papers_per_year_1991_2023.csv",
     "citation_density": "ml_citation_density_1991_2023.csv",
 }

@@ -2,8 +2,20 @@
 
 All series are read from bundled CSVs under ``data/`` (offline-only for
 now — no live network fetch is implemented, see ``data/README.md``) and
-normalised to their own 2023 maximum before use, so each series ends up
-in [0, 1] with 2023 == 1.0.
+normalised to their own maximum value before use, so each series ends up
+in [0, 1].
+
+Note: normalising by *max*, not by "the 2023 value" specifically — an
+earlier version of this normalised by the 2023 value, which silently
+assumed every series is a monotonic-growth curve peaking at the present.
+That assumption breaks for ``citation_density`` once it uses real,
+time-adjusted citation-rate data (a landmark paper's peak *annual*
+citation rate is typically several years *after* publication, not at
+"today" for the newest paper in the series, which is structurally the
+least-cited so far simply for lacking time to accumulate citations). For
+the other 4 series, which genuinely are monotonic-growth curves, the max
+still falls at 2023 anyway — so this is a strict generalisation, not a
+behaviour change for those.
 """
 
 from __future__ import annotations
@@ -12,8 +24,6 @@ import csv
 from pathlib import Path
 
 from ai_emergence_utac.constants import DATA_FILES
-
-_NORMALISATION_YEAR = 2023
 
 
 class DataLoaderError(RuntimeError):
@@ -49,10 +59,7 @@ class DataLoader:
 
     @staticmethod
     def _normalise(series: dict[int, float]) -> dict[int, float]:
-        if _NORMALISATION_YEAR in series:
-            ceiling = series[_NORMALISATION_YEAR]
-        else:
-            ceiling = max(series.values())
+        ceiling = max(series.values())
         if ceiling <= 0:
             raise DataLoaderError("Normalisation ceiling must be positive.")
         return {year: value / ceiling for year, value in series.items()}

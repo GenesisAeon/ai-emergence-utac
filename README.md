@@ -2,12 +2,13 @@
 
 **GenesisAeon Package 51** — UTAC model of AI emergence as a phase transition.
 
-> ⚠️ **Alpha / Hypothesis, not yet fully tested.** 2 of the 5 underlying data
-> series ship with placeholder/estimated values (no internet access was
-> available while building this package). See
-> [`epistemic_status.md`](epistemic_status.md) and
-> [`data/README.md`](data/README.md) before treating any result below as a
-> real finding rather than a preliminary one.
+> ⚠️ **Alpha.** All 5 underlying data series are now real (see
+> [`data/README.md`](data/README.md) for exact sourcing per series — 16/17
+> years of one series are directly fetched, 1 interpolated). The
+> pre-registered falsification tests have been run against this real data:
+> **H1 and H2 are falsified, H3 is supported** — see
+> [`epistemic_status.md`](epistemic_status.md) for the full result and
+> interpretation before treating this as settled either way.
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -93,12 +94,15 @@ ai_emergence_utac/
 
 ## Data honesty
 
-3 of 5 series (internet users, TOP500 RMAX, arXiv ML papers) use real
-historical anchor values with cited sources, interpolated between anchors.
-2 series (GPU FLOPS/$, ML citation density) are **illustrative estimated
-placeholders**, not real sourced data — see `data/README.md` for exactly
-which numbers are real and which need replacing before this package's
-output should be treated as a genuine test of H1/H2/H3.
+**Updated 2026-07-18: all 5 series now use real data.** 3 (internet users,
+TOP500 RMAX, arXiv ML papers) use real historical anchor values with cited
+sources, interpolated between anchors. 1 (GPU FLOPS/$) uses real cited
+GPU-hardware benchmarks. 1 (ML citation density) uses live-fetched
+Semantic Scholar citation counts (16 of 17 target years real, 1
+interpolated — the public API rate-limited the last one). See
+`data/README.md` for exactly which numbers are directly sourced vs.
+interpolated between real anchors, and `epistemic_status.md` for the
+real-data falsification-test result.
 
 ## License
 

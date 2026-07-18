@@ -35,9 +35,6 @@ dependencies = [
 plot = [
     "matplotlib>=3.8.0",
 ]
-data = [
-    "requests>=2.31",
-]
 notebooks = [
     "jupyter>=1.0",
     "seaborn>=0.12",

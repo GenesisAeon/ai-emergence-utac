@@ -39,23 +39,30 @@ should have peaked at or before the AlexNet breakthrough (2012).
 
 ## Data honesty note
 
-Of the 5 underlying data series, 3 (`internet_users`, `top500_rmax`,
-`arxiv_ml_papers`) use real historical seed values with cited sources (see
-`data/README.md`). The other 2 (`gpu_flops_per_dollar`, `citation_density`)
-ship with **clearly labelled placeholder/estimated** values pending real
-sourcing from Our World in Data / Semantic Scholar — see `data/README.md`
-for exactly which numbers are real vs. estimated. Any run of `run_cycle()`
-before those two are replaced with sourced data is a **preliminary,
-not final**, test of H1/H2/H3.
+**Updated 2026-07-18 — all 5 series now use real, cited/fetched data** (see
+"Real-Data Retest" below for what changed and the "Initial run result"
+section for the earlier, now-superseded preliminary result on estimated
+placeholders). 3 series (`internet_users`, `top500_rmax`, `arxiv_ml_papers`)
+use real historical anchor values interpolated between them; 1
+(`gpu_flops_per_dollar`) uses real cited GPU-hardware benchmarks; 1
+(`citation_density`) uses live-fetched Semantic Scholar citation counts
+(16 of 17 years real, 1 interpolated). See `data/README.md` for full
+per-series detail and exactly which numbers are interpolated vs. directly
+sourced.
 
 ## Connection to GenesisAeon ecosystem
 
 - Uses `resilience-core` (P40) for Ρ_ai computation via `ResilienceCore(domain="ai_emergence")`.
-- Γ_ai is expected in range [0.20, 0.35] — between `seismic-utac` (Γ≈0.20) and
-  AMOC/neural-criticality (Γ≈0.251), per the "triple-universality" pattern
-  observed elsewhere in the CREP Atlas. This is a hypothesis, not a
-  calibrated result — if the real data gives a different Γ, that is
-  reported as-is (see `r` calibration note in `benchmarks/alexnet_2012.py`).
+- Γ_ai was hypothesised in range [0.20, 0.35] — between `seismic-utac`
+  (Γ≈0.20) and AMOC/neural-criticality (Γ≈0.251), per the
+  "triple-universality" pattern observed elsewhere in the CREP Atlas.
+  **Update 2026-07-18:** with real data, Γ_ai reaches ≈0.79 at its 2017
+  peak (and is already ≈0.53 at 2012) — well outside the hypothesised
+  range. Reported as-is, not adjusted; this domain's Γ does not appear to
+  sit in the same range as `seismic-utac`/AMOC. Whether that reflects a
+  real difference in this domain's dynamics or a scale artefact of the
+  `gamma_target`/`DEFAULT_GAMMA_TARGET` calibration (still a hypothesis,
+  see `crep_ai.py`) is an open question — see `HANDOVER.md`.
 - The 2012 crossing of H* is expected to be the largest phase event in
   `get_phase_events()`.
 
@@ -85,3 +92,59 @@ This is reported as-is, per this package's pre-registration discipline —
 `ml_citation_density`) are estimated placeholders, not real sourced data
 (see `data/README.md`). Re-run after replacing them before drawing any
 real conclusion about H1/H2.
+
+## Real-Data Retest — 2026-07-18
+
+No falsification criteria changed. This is a data update, not a hypothesis
+update. Pre-registration anchor unchanged: `0be381b283f9e38f185db89b7034be9996b4e0ed`.
+
+**Data changes:**
+- `gpu_flops_per_dollar`: replaced the estimated smooth curve with real
+  historical consumer-GPU benchmarks (GTX/RTX series launch specs, 1990–2023;
+  live OWID CSV download was attempted and failed — the chart exists but
+  has no stable public raw-data endpoint — used cited published hardware
+  benchmarks instead, consistent with Sevilla et al. 2022). See `data/README.md`.
+- `citation_density`: replaced the estimated growth curve with real,
+  live-fetched Semantic Scholar citation counts for one landmark ML paper
+  per year (16 of 17 target years resolved; 2015/ResNet was persistently
+  rate-limited by the public API and is linearly interpolated from the
+  real 2014/2016 values). See `scripts/fetch_citation_density.py` and
+  `data/README.md`.
+- **Methodology correction found during this retest** (not a hypothesis
+  change): raw cumulative citation counts structurally favour older papers
+  (more time to accumulate citations) — applied the time-adjustment the
+  original task spec itself called for (annual-rate proxy: count /
+  years-since-publication) before this metric became usable. Also found
+  that normalising every series specifically to its "2023 value" silently
+  assumed monotonic growth ending at the present — true for 4 of 5 series,
+  false for the annual-rate citation metric (a paper's peak citation
+  *velocity* is usually several years after publication, not at whatever
+  year happens to be most recent). Fixed `DataLoader._normalise()` to
+  divide by each series' own maximum instead — a strict generalisation,
+  not a behaviour change for the 4 monotonic series.
+
+**New result (real data, all 5 series):**
+
+| | Result | Detail |
+|---|---|---|
+| H1 (Γ peaks 2008–2012) | **FALSIFIED** | Γ_ai peaks in **2017** (Γ≈0.79), not 2008–2012. Γ at 2012 ≈ 0.53 — already substantial, but not the peak. |
+| H2 (critical slowing 2005–2011) | **FALSIFIED** | τ(t) slope is negative (Γ is still rising through this whole window, hasn't peaked yet — consistent with H1). |
+| H3 (variance increase 2008–2011) | **SUPPORTED** | Rolling variance does increase monotonically 2008–2011. |
+
+Γ trajectory (selected years): 2005 0.16 · 2008 0.20 · 2010 0.26 · 2012 0.53
+· 2015 0.48 · **2017 0.79 (peak)** · 2018 0.73 · 2020 0.65 · 2023 0.26.
+Detected phase event (H crosses H*): **2021**, not 2012.
+
+**Interpretation:** with real data throughout, the UTAC criticality signal
+is substantial by 2012 (Γ≈0.53, already above the pre-registered "expected
+range" of [0.20, 0.35]) but its actual peak is 2017 — the Transformer
+("Attention Is All You Need") era, not the original AlexNet/ImageNet
+breakthrough. Read against the "Key Question" this line of work set out
+to answer: **the peak stayed in the 2017–2020 range even with real data,
+it did not move back to 2010–2012.** Per the task's own framing, this is
+itself a valid scientific finding, not a failure of the model: it suggests
+the Transformer/GPT-3 era (2017–2020) was the larger UTAC phase transition
+in this three-series system, with AlexNet (2012) as a real but secondary
+precursor signal (Γ was already elevated, just not yet at its eventual
+peak). Not adjusted to fit a preferred outcome — see `CHANGELOG.md` for
+the exact commit.

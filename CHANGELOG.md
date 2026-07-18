@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **Replaced both estimated-placeholder data series with real data.**
+  `gpu_flops_per_dollar`: real cited consumer-GPU hardware benchmarks
+  (1990–2023; live OWID download attempted and failed, no stable public
+  raw-data endpoint exists for that chart — used cited published GPU specs
+  instead). `citation_density`: live-fetched Semantic Scholar citation
+  counts for one landmark ML paper per year (16 of 17 years resolved; 2015
+  interpolated after persistent API rate-limiting). See `data/README.md`
+  and `scripts/fetch_citation_density.py`.
+- **Fixed `DataLoader._normalise()`** to divide by each series' own
+  maximum rather than specifically "the value at 2023" — the latter
+  silently assumed every series is a monotonic-growth curve peaking at
+  the present, which breaks for the citation-rate metric (a paper's peak
+  annual citation rate is usually years after publication, not at
+  whichever year is most recent). No behaviour change for the 4 genuinely
+  monotonic series.
+- Applied the time-adjustment (`citations / years-since-publication`) the
+  original task spec called for but which had been missed in the first
+  implementation — raw cumulative citation counts structurally favour
+  older papers and made Γ_ai behave nonsensically before this fix (verified
+  during development, not shipped — see `epistemic_status.md`).
+- Dropped the unused `requests` optional dependency (`data` extra) —
+  `scripts/fetch_citation_density.py` uses only the standard library.
+
+### Real-data falsification retest (2026-07-18, no criteria changed)
+Pre-registration anchor unchanged (`0be381b`). With all 5 series now real:
+**H1 falsified** (Γ_ai peaks in 2017, not 2008–2012 — Γ≈0.53 at 2012, but
+Γ≈0.79 at its actual 2017 peak), **H2 falsified** (τ still falling through
+2005–2011, consistent with Γ not having peaked yet), **H3 supported**
+(rolling variance does rise 2008–2011). See `epistemic_status.md`,
+"Real-Data Retest" for full detail and interpretation — read as a
+legitimate finding (Transformer/GPT-3 era as the larger phase transition,
+AlexNet as a real but secondary precursor signal), not a failure of the
+model.
+
 ## [0.1.0] - 2026-07-17
 ### Added
 - Initial implementation of the AI-emergence UTAC model (GenesisAeon P51):

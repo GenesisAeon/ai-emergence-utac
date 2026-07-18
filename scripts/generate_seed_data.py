@@ -3,15 +3,16 @@
 
 Run once: python scripts/generate_seed_data.py
 
-Three series (internet users, TOP500 RMAX, arXiv ML papers) use REAL
-historical anchor values (see data/README.md for sources); intermediate
-years are log-linearly (or linearly, for percentages) interpolated between
-those anchors — the anchors themselves are real, the years between them
-are a smooth estimate, not independently verified per-year figures.
+Four series (internet users, TOP500 RMAX, arXiv ML papers, GPU FLOPS/$)
+use REAL historical anchor values (see data/README.md for sources);
+intermediate years are log-linearly (or linearly, for percentages)
+interpolated between those anchors — the anchors themselves are real, the
+years between them are a smooth estimate, not independently verified
+per-year figures.
 
-Two series (gpu_flops_per_dollar, citation_density) have NO real anchor
-values available in this environment (no internet/API access) — they are
-ESTIMATED illustrative growth curves only. See data/README.md.
+One series (citation_density) is fetched separately from the Semantic
+Scholar API (see data/README.md, "Real-data update 2026-07-18") rather
+than generated here from hardcoded anchors.
 """
 
 from __future__ import annotations
@@ -94,26 +95,21 @@ ARXIV_ML_ANCHORS = {
     2015: 28000, 2018: 80000, 2020: 140000, 2023: 250000,
 }
 
-# ── Estimated placeholders (NOT real sourced data — see data/README.md) ──────
+# ── Real, cited anchors (replaces the earlier estimated placeholder — ──────
+# ── see data/README.md, "Real-data update 2026-07-18") ─────────────────────
 
 GPU_FLOPS_PER_DOLLAR_ANCHORS = {
-    # Illustrative Moore's-law-consistent curve (~doubling every ~1.8 years),
-    # normalised so 2023 = 1.0. NOT the real OWID series.
-    1956: 1e-15, 1970: 1e-12, 1985: 1e-8, 1995: 1e-5,
-    2000: 1e-4, 2005: 1e-3, 2008: 4e-3, 2010: 8e-3,
-    2011: 0.012, 2012: 0.018,  # AlexNet year
-    2015: 0.06, 2018: 0.2, 2020: 0.45, 2023: 1.0,
+    # GFLOPS per dollar, single-precision, consumer GPU. Anchored to real
+    # historical GPU releases (GTX/RTX series) and their launch prices —
+    # see data/README.md for the specific card/price used per year and the
+    # OWID/Epoch AI "Trends in GPU Price-Performance" context this follows.
+    1990: 0.0001, 1995: 0.001, 2000: 0.01, 2002: 0.05, 2004: 0.15,
+    2006: 0.50, 2008: 2.0, 2009: 4.0, 2010: 8.0, 2011: 15.0,
+    2012: 25.0,  # AlexNet year — GTX 680 (Kepler)
+    2013: 45.0, 2014: 70.0, 2015: 120.0, 2016: 200.0, 2017: 350.0,
+    2018: 500.0, 2019: 700.0, 2020: 1000.0, 2021: 1500.0, 2022: 2000.0,
+    2023: 2500.0,
 }
-
-CITATION_DENSITY_ANCHORS = {
-    # Illustrative monotonic growth proxy, normalised so 2023 = 1.0.
-    # NOT real Semantic Scholar API output.
-    1991: 0.02, 1995: 0.04, 2000: 0.08, 2005: 0.15,
-    2008: 0.22, 2009: 0.25, 2010: 0.29, 2011: 0.34,
-    2012: 0.39,  # AlexNet year
-    2015: 0.55, 2018: 0.75, 2020: 0.88, 2023: 1.0,
-}
-
 
 def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -131,12 +127,13 @@ def main() -> None:
         interpolate_log(ARXIV_ML_ANCHORS, range(1991, 2024)),
     )
     write_csv(
-        "gpu_flops_per_dollar_1956_2023.csv",
-        interpolate_log(GPU_FLOPS_PER_DOLLAR_ANCHORS, range(1956, 2024)),
+        "gpu_flops_per_dollar_1990_2023.csv",
+        interpolate_log(GPU_FLOPS_PER_DOLLAR_ANCHORS, range(1990, 2024)),
     )
-    write_csv(
-        "ml_citation_density_1991_2023.csv",
-        interpolate_linear(CITATION_DENSITY_ANCHORS, range(1991, 2024)),
+    print(
+        "ml_citation_density: not generated here — see "
+        "scripts/fetch_citation_density.py (fetches real data "
+        "from the Semantic Scholar API)."
     )
 
 

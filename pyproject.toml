@@ -58,7 +58,6 @@ ai-emergence = "ai_emergence_utac.cli:app"
 Homepage = "https://github.com/GenesisAeon/ai-emergence-utac"
 Repository = "https://github.com/GenesisAeon/ai-emergence-utac"
 Issues = "https://github.com/GenesisAeon/ai-emergence-utac/issues"
-Zenodo = "https://doi.org/10.5281/zenodo.19645351"
 
 [build-system]
 requires = ["hatchling"]
